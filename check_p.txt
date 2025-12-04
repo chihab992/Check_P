@@ -1,0 +1,33 @@
+CREATE DATABASE CHECK_P 
+
+GO
+USE CHECK_P
+GO
+
+CREATE TABLE Employee (
+Num_E  INT PRIMARY KEY ,
+Name VARCHAR(255) ,
+Position VARCHAR(255),
+Salary decimal (10,2), 
+Num_S INT foreign key REFERENCES Department (Num_S),
+);
+
+CREATE TABLE Department (
+Num_S INT PRIMARY KEY ,
+Lable varchar (255),
+Manager_Name varchar (255),
+);
+
+CREATE TABLE Project (
+Num_P INT PRIMARY KEY ,
+Title varchar(255),
+Start_Date date ,
+End_Date date ,
+Num_S int foreign key references Department (Num_S),
+);
+
+CREATE TABLE Employee_Project (
+Num_E int foreign key references Employee (Num_E),
+Num_P int foreign key references Project (Num_P),
+Role Varchar(255), 
+);
